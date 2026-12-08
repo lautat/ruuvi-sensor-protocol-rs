@@ -375,7 +375,7 @@ mod tests {
                 mac_address: Some([0, 0, 0, 0x4C, 0x88, 0x4F]),
                 measurement_sequence_number: Some(205),
                 movement_counter: None,
-                nox_index: Some(1),
+                nox_index: Some(2),
                 pm1_0: None,
                 pm2_5: Some(11_200),
                 pm4_0: None,
@@ -383,7 +383,7 @@ mod tests {
                 pressure: Some(101_102),
                 temperature: Some(29_500 + 273_150),
                 tx_power: None,
-                voc_index: Some(5),
+                voc_index: Some(10),
             },
         }
 
@@ -404,7 +404,7 @@ mod tests {
                 mac_address: Some([0xCB, 0xB8, 0x33, 0x4C, 0x88, 0x4F]),
                 measurement_sequence_number: Some(14_601_710),
                 movement_counter: None,
-                nox_index: Some(2),
+                nox_index: Some(4),
                 pm1_0: Some(10_100),
                 pm2_5: Some(11_200),
                 pm4_0: Some(121_300),
@@ -412,7 +412,7 @@ mod tests {
                 pressure: Some(101_102),
                 temperature: Some(29_500 + 273_150),
                 tx_power: None,
-                voc_index: Some(10),
+                voc_index: Some(20),
             },
         }
 
