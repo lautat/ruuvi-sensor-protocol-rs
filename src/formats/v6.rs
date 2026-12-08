@@ -172,7 +172,8 @@ impl CarbonDioxide for SensorValues {
 
 impl VolatileOrganicCompounds for SensorValues {
     fn voc_index(&self) -> Option<u16> {
-        let voc = u16::from(self.voc) | (u16::from(self.flags & 0x40) << 2);
+        // The VOC byte holds bits 8..1 of the index, and flag bit 6 holds bit 0.
+        let voc = (u16::from(self.voc) << 1) | u16::from((self.flags & 0x40) >> 6);
 
         if voc == 0x1FF { None } else { Some(voc) }
     }
@@ -180,7 +181,8 @@ impl VolatileOrganicCompounds for SensorValues {
 
 impl NitrogenOxides for SensorValues {
     fn nox_index(&self) -> Option<u16> {
-        let nox = u16::from(self.nox) | (u16::from(self.flags & 0x80) << 1);
+        // The NOx byte holds bits 8..1 of the index, and flag bit 7 holds bit 0.
+        let nox = (u16::from(self.nox) << 1) | u16::from((self.flags & 0x80) >> 7);
 
         if nox == 0x1FF { None } else { Some(nox) }
     }
@@ -281,6 +283,17 @@ mod tests {
         );
     }
 
+    #[test]
+    fn index_bit_0_in_flags() {
+        let mut values = SensorValues::from(&VALID_VALUES);
+        values.voc = 0x32;
+        values.nox = 0x00;
+        values.flags = 0xD5;
+        assert_eq!(values.voc_index(), Some(101));
+        assert_eq!(values.nox_index(), Some(1));
+        assert_eq!(values.calibration_in_progress(), Some(true));
+    }
+
     test_measurement_trait_methods! {
         test valid_values {
             values: SensorValues::from(&VALID_VALUES),
@@ -294,12 +307,12 @@ mod tests {
                 mac_address: Some([0, 0, 0, 0x4C, 0x88, 0x4F]),
                 measurement_sequence_number: Some(205),
                 movement_counter: None,
-                nox_index: Some(1),
+                nox_index: Some(2),
                 pm2_5_as_nanograms_per_cubic_meter: Some(11_200),
                 pressure_as_pascals: Some(101_102),
                 temperature_as_millicelsius: Some(29_500),
                 tx_power_as_dbm: None,
-                voc_index: Some(5),
+                voc_index: Some(10),
             },
         }
 
@@ -357,12 +370,12 @@ mod tests {
                 mac_address: Some([0, 0, 0, 0x4C, 0x8F, 0x4F]),
                 measurement_sequence_number: Some(255),
                 movement_counter: None,
-                nox_index: Some(250),
+                nox_index: Some(500),
                 pm2_5_as_nanograms_per_cubic_meter: Some(1_000_000),
                 pressure_as_pascals: Some(115_534),
                 temperature_as_millicelsius: Some(163_835),
                 tx_power_as_dbm: None,
-                voc_index: Some(250),
+                voc_index: Some(500),
             },
         }
     }
