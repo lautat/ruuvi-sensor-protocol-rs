@@ -17,7 +17,7 @@ from source with `cargo doc`. Examples are included in the docs.
 
 ## Changes
 
-### `0.7.1` (unreleased)
+### `0.7.1`
 - Fixes VOC and NOx indexes in data formats 6 and E1, which read the flag bit as bit 8 instead of bit 0
 
 ### `0.7.0`
